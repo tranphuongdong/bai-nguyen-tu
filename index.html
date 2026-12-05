@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài Nguyên Tử - KHTN 7 | GV: Trần Phương Đông</title>
+<style>
+  :root {
+    --primary: #3949ab;
+    --primary-dark: #1a237e;
+    --primary-light: #5c6bc0;
+    --accent: #00bcd4;
+    --accent-dark: #0097a7;
+    --proton: #ef5350;
+    --neutron: #78909c;
+    --electron: #42a5f5;
+    --success: #43a047;
+    --danger: #e53935;
+    --warning: #fb8c00;
+    --purple: #7b1fa2;
+    --bg: #f3f4fb;
+    --card: #ffffff;
+    --text: #1a2340;
+    --text-light: #5a6b8c;
+    --shadow: 0 4px 20px rgba(57,73,171,0.12);
+    --shadow-lg: 0 12px 40px rgba(57,73,171,0.18);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, #1a237e 0%, #3949ab 50%, #5c6bc0 100%);
+    color: #fff; padding: 35px 20px 30px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  header::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(circle at 15% 30%, rgba(0,188,212,0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 70%, rgba(255,255,255,0.1) 0%, transparent 45%);
+  }
+  header::after {
+    content:''; position:absolute; inset:0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1px);
+    background-size: 50px 50px; opacity: 0.15;
+  }
+  .header-content { position:relative; z-index:2; max-width:900px; margin:0 auto; }
+
+  /* Animated atom */
+  .atom-hero { width: 130px; height: 130px; margin: 0 auto 15px; position: relative; }
+  .atom-hero .nucleus-hero {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 34px; height: 34px;
+    background: radial-gradient(circle at 30% 30%, #ff8a80, #c62828);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(239,83,80,0.9), inset -3px -3px 8px rgba(0,0,0,0.2);
+    z-index: 5;
+  }
+  .atom-hero .orbit-h {
+    position: absolute; top: 50%; left: 50%;
+    border: 1.5px solid rgba(255,255,255,0.45); border-radius: 50%;
+    width: 90px; height: 90px;
+    animation: orbit 4s linear infinite;
+  }
+  .orbit-h:nth-child(2) { animation-duration: 4s; }
+  .orbit-h:nth-child(3) { animation-duration: 5s; }
+  .orbit-h:nth-child(4) { animation-duration: 6s; }
+  .orbit-h:nth-child(5) { animation-duration: 7s; }
+  .orbit-h:nth-child(3) { transform: translate(-50%, -50%) rotate(60deg); }
+  .orbit-h:nth-child(4) { transform: translate(-50%, -50%) rotate(-60deg); }
+  .orbit-h:nth-child(5) { transform: translate(-50%, -50%) rotate(90deg); }
+  .electron-h {
+    position: absolute; width: 12px; height: 12px;
+    background: radial-gradient(circle at 30% 30%, #b3e5fc, #1565c0);
+    border-radius: 50%; box-shadow: 0 0 12px rgba(66,165,245,0.9);
+    top: 50%; left: 0; transform: translate(-50%, -50%);
+  }
+  @keyframes orbit { from { transform: translate(-50%,-50%) rotate(0); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  header .school {
+    font-size: 13px; letter-spacing: 2px; opacity: 0.88;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  header h1 {
+    font-size: clamp(24px, 5vw, 40px); margin-bottom: 8px;
+    letter-spacing: 0.5px; text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  header .subtitle { font-size: clamp(13px, 2vw, 16px); opacity: 0.92; }
+  header .teacher-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.18); backdrop-filter: blur(10px);
+    padding: 8px 22px; border-radius: 30px;
+    font-size: 14px; font-weight: 600; margin-top: 16px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  header .teacher-badge .avatar {
+    width: 28px; height: 28px; background: var(--accent);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;
+  }
+
+  /* ===== STATS BAR ===== */
+  .stats-bar {
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+    padding: 20px; background: var(--card); box-shadow: var(--shadow);
+  }
+  .stat-item {
+    text-align: center; padding: 8px 20px;
+    border-radius: 12px; background: var(--bg); min-width: 110px;
+  }
+  .stat-item .num { font-size: 22px; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
+  .stat-item .lbl { font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex; justify-content: center; gap: 10px;
+    background: var(--card); padding: 15px; box-shadow: var(--shadow);
+    position: sticky; top: 0; z-index: 100; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 12px 22px; border: 2px solid transparent;
+    background: var(--bg); border-radius: 30px; cursor: pointer;
+    font-size: 14px; font-weight: 600; color: var(--text);
+    transition: all .3s; display: flex; align-items: center; gap: 8px;
+  }
+  .tab-btn:hover { background: #e8eaf6; transform: translateY(-2px); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff; box-shadow: 0 6px 20px rgba(57,73,171,0.35);
+  }
+
+  .tab-content { display: none; padding: 30px 20px; max-width: 1100px; margin: 0 auto; }
+  .tab-content.active { display: block; animation: fadeIn .5s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(15px);} to{opacity:1;transform:translateY(0);} }
+
+  .section-title { text-align: center; margin-bottom: 25px; }
+  .section-title h2 { font-size: 26px; color: var(--primary-dark); margin-bottom: 6px; }
+  .section-title p { color: var(--text-light); font-size: 14px; }
+
+  /* ===== CONCEPT ===== */
+  .concept-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 25px; align-items: start;
+  }
+  @media(max-width:900px){ .concept-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card); border-radius: 18px;
+    padding: 24px; box-shadow: var(--shadow); margin-bottom: 20px;
+  }
+  .card h3 {
+    color: var(--primary-dark); font-size: 18px;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .card p { font-size: 14.5px; margin-bottom: 10px; }
+  .card ul { padding-left: 20px; margin-top: 8px; }
+  .card li { font-size: 14px; margin-bottom: 6px; }
+
+  .concept-visual {
+    position: relative; height: 380px;
+    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+    border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .concept-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 40px 40px; opacity: 0.4;
+  }
+  .atom-display { position: relative; width: 300px; height: 300px; }
+  .atom-display .nucleus-big {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px; height: 70px;
+    background: radial-gradient(circle at 30% 30%, #ff8a80, #c62828);
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(239,83,80,0.9), inset -5px -5px 15px rgba(0,0,0,0.3);
+    z-index: 10; cursor: pointer; transition: all .3s;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 12px; font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  }
+  .atom-display .nucleus-big:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 80px rgba(239,83,80,1);
+  }
+  .orbit-visual {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px dashed rgba(0,188,212,0.5); border-radius: 50%;
+    animation: rotate 8s linear infinite;
+  }
+  .orbit-visual:nth-child(2) { width: 140px; height: 140px; }
+  .orbit-visual:nth-child(3) { width: 200px; height: 200px; animation-duration: 12s; animation-direction: reverse; }
+  .orbit-visual:nth-child(4) { width: 260px; height: 260px; animation-duration: 16s; }
+  .electron-visual {
+    position: absolute; width: 18px; height: 18px;
+    background: radial-gradient(circle at 30% 30%, #b3e5fc, #1565c0);
+    border-radius: 50%; box-shadow: 0 0 20px rgba(66,165,245,1);
+    top: 50%; left: 0; transform: translate(-50%, -50%);
+    cursor: pointer; transition: all .3s;
+  }
+  .electron-visual:hover {
+    transform: translate(-50%, -50%) scale(1.4);
+    box-shadow: 0 0 30px rgba(66,165,245,1);
+  }
+  @keyframes rotate {
+    from { transform: translate(-50%,-50%) rotate(0); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+  .legend {
+    position: absolute; bottom: 15px; left: 15px;
+    background: rgba(0,0,0,0.65); padding: 10px 14px; border-radius: 10px;
+    color: white; font-size: 11px; backdrop-filter: blur(10px); z-index: 20;
+  }
+  .legend div { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+  .legend .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .legend .dot.p { background: var(--proton); }
+  .legend .dot.n { background: var(--neutron); }
+  .legend .dot.e { background: var(--electron); }
+  .hint-popup {
+    position: absolute; top: 15px; right: 15px;
+    background: rgba(0,188,212,0.95); color: white;
+    padding: 8px 16px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    z-index: 20; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+  /* ===== PARTICLE TABLE ===== */
+  .particle-table {
+    width: 100%; border-collapse: collapse; margin: 15px 0;
+    font-size: 14px; border-radius: 12px; overflow: hidden;
+  }
+  .particle-table th { padding: 14px 12px; color: white; text-align: left; font-weight: 600; }
+  .particle-table th:nth-child(1) { background: var(--proton); }
+  .particle-table th:nth-child(2) { background: var(--neutron); }
+  .particle-table th:nth-child(3) { background: var(--electron); }
+  .particle-table td { padding: 12px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+  .particle-table tr:nth-child(even) td { background: #fafafa; }
+
+  /* ===== ATOM BUILDER ===== */
+  .atom-builder {
+    display: grid; grid-template-columns: 1fr 340px;
+    gap: 25px; align-items: start;
+  }
+  @media(max-width:900px){ .atom-builder { grid-template-columns: 1fr; } }
+  .builder-canvas {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+    border-radius: 18px; padding: 20px; box-shadow: var(--shadow-lg);
+    min-height: 450px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .builder-canvas::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 40px 40px; opacity: 0.4;
+  }
+  .element-selector {
+    background: var(--card); border-radius: 18px;
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .element-selector h3 { color: var(--primary-dark); font-size: 16px; margin-bottom: 15px; }
+  .element-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+  .elem-btn {
+    padding: 12px 6px; border: 2px solid #e0e0e0; background: #fafafa;
+    border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 14px;
+    color: var(--primary-dark); transition: all .2s;
+  }
+  .elem-btn:hover {
+    border-color: var(--primary-light); background: #e8eaf6; transform: translateY(-2px);
+  }
+  .elem-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: white; border-color: var(--primary-dark);
+    box-shadow: 0 4px 12px rgba(57,73,171,0.4);
+  }
+  .atom-info {
+    background: var(--bg); border-radius: 12px; padding: 15px; font-size: 14px;
+  }
+  .atom-info h4 { color: var(--primary-dark); margin-bottom: 10px; font-size: 15px; }
+  .atom-info .info-row {
+    display: flex; justify-content: space-between;
+    padding: 6px 0; border-bottom: 1px dashed #d0d0e0;
+  }
+  .atom-info .info-row:last-child { border-bottom: none; }
+  .atom-info .info-row b { color: var(--primary-dark); }
+
+  /* ===== ELEMENT CARDS ===== */
+  .elements-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px; margin-top: 20px;
+  }
+  .element-card {
+    background: var(--card); border-radius: 15px; padding: 20px 15px;
+    text-align: center; box-shadow: var(--shadow); transition: all .3s;
+    cursor: pointer; border-top: 4px solid var(--primary);
+    position: relative; overflow: hidden;
+  }
+  .element-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: var(--shadow-lg); }
+  .element-card .symbol {
+    font-size: 32px; font-weight: 800; color: var(--primary-dark);
+    line-height: 1; margin-bottom: 6px;
+  }
+  .element-card .name { font-size: 13px; color: var(--text-light); margin-bottom: 10px; }
+  .element-card .z {
+    font-size: 11px; color: var(--primary); background: #e8eaf6;
+    padding: 3px 10px; border-radius: 10px; display: inline-block; font-weight: 600;
+  }
+  .element-card.metal { border-top-color: #ffb74d; }
+  .element-card.nonmetal { border-top-color: #66bb6a; }
+  .element-card.noble { border-top-color: #ba68c8; }
+
+  /* ===== SYMBOL GRID ===== */
+  .symbol-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px; margin-top: 15px;
+  }
+  .symbol-item {
+    background: #fafafa; border-radius: 10px; padding: 14px;
+    text-align: center; border: 2px solid transparent; transition: all .2s;
+    cursor: pointer;
+  }
+  .symbol-item:hover {
+    border-color: var(--primary-light); background: #e8eaf6; transform: translateY(-2px);
+  }
+  .symbol-item .s-symbol { font-size: 24px; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+  .symbol-item .s-name { font-size: 12px; color: var(--text-light); }
+  .symbol-item .s-z { font-size: 10px; color: var(--primary); margin-top: 4px; }
+
+  .rule-card {
+    background: linear-gradient(135deg, #e8eaf6, #c5cae9);
+    border-radius: 15px; padding: 20px; margin-bottom: 15px;
+    border-left: 5px solid var(--primary);
+  }
+  .rule-card h4 { color: var(--primary-dark); margin-bottom: 10px; font-size: 16px; }
+  .rule-card .example {
+    background: white; padding: 8px 14px; border-radius: 8px; margin-top: 8px;
+    font-family: 'Courier New', monospace; font-size: 14px;
+    display: inline-block; color: var(--primary-dark); font-weight: 700;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-container { max-width: 900px; margin: 0 auto; }
+  .question-card {
+    background: var(--card); border-radius: 18px; padding: 24px;
+    margin-bottom: 20px; box-shadow: var(--shadow);
+    border-left: 5px solid var(--primary-light); transition: all .3s;
+  }
+  .question-card.answered-correct { border-left-color: var(--success); }
+  .question-card.answered-wrong { border-left-color: var(--danger); }
+  .q-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .q-number {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff; width: 38px; height: 38px; border-radius: 12px;
+    font-weight: 800; font-size: 16px; flex-shrink: 0;
+  }
+  .q-level {
+    display: inline-block; padding: 4px 14px; border-radius: 20px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .lv-nb { background: #e3f2fd; color: #1565c0; }
+  .lv-th { background: #fff3e0; color: #e65100; }
+  .lv-vd { background: #f3e5f5; color: #6a1b9a; }
+  .lv-vdc { background: #ffebee; color: #c62828; }
+  .q-content { font-size: 15px; font-weight: 600; margin-bottom: 16px; line-height: 1.7; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    padding: 14px 18px; background: #fafafa; border: 2px solid #e0e0e0;
+    border-radius: 12px; cursor: pointer; transition: all .2s;
+    font-size: 14.5px; display: flex; align-items: flex-start; gap: 12px;
+  }
+  .option:hover { border-color: var(--primary-light); background: #e8eaf6; transform: translateX(4px); }
+  .option .opt-letter { font-weight: 800; color: var(--primary-dark); flex-shrink: 0; }
+  .option.correct { border-color: var(--success); background: #e8f5e9; font-weight: 600; }
+  .option.correct .opt-letter { color: var(--success); }
+  .option.wrong { border-color: var(--danger); background: #ffebee; }
+  .option.wrong .opt-letter { color: var(--danger); }
+  .option.disabled { pointer-events: none; opacity: 0.85; }
+  .explanation {
+    margin-top: 14px; padding: 12px 16px;
+    background: #fff8e1; border-radius: 10px; font-size: 13.5px;
+    border-left: 4px solid var(--warning); display: none;
+  }
+  .explanation.show { display: block; animation: fadeIn .3s; }
+  .explanation strong { color: var(--warning); }
+
+  .score-panel {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff; border-radius: 18px; padding: 24px; text-align: center;
+    margin-bottom: 25px; box-shadow: var(--shadow-lg);
+  }
+  .score-panel .score-num { font-size: 42px; font-weight: 900; line-height: 1; margin: 8px 0; }
+  .score-panel .score-label { font-size: 14px; opacity: 0.95; }
+  .score-panel .score-detail {
+    margin-top: 12px; font-size: 13px; opacity: 0.9;
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  }
+  .score-panel .score-detail span {
+    background: rgba(255,255,255,0.2); padding: 4px 14px; border-radius: 15px;
+  }
+
+  /* ===== ESSAY ===== */
+  .essay-card {
+    background: var(--card); border-radius: 18px; padding: 24px;
+    margin-bottom: 20px; box-shadow: var(--shadow);
+  }
+  .essay-card .q-content { margin-bottom: 18px; }
+  .toggle-btn {
+    padding: 11px 24px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff; border: none; border-radius: 12px; font-size: 14px;
+    font-weight: 600; cursor: pointer; transition: all .25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .toggle-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(57,73,171,0.4); }
+  .answer-box {
+    margin-top: 16px; padding: 18px; background: #e8f5e9;
+    border-radius: 12px; border-left: 5px solid var(--success);
+    font-size: 14.5px; display: none;
+  }
+  .answer-box.show { display: block; animation: fadeIn .4s; }
+  .answer-box .label {
+    font-weight: 700; color: var(--success); margin-bottom: 8px;
+    text-transform: uppercase; font-size: 12px; letter-spacing: 1px;
+  }
+  .answer-box p { margin-bottom: 8px; }
+  .answer-box p:last-child { margin-bottom: 0; }
+  .answer-box .formula {
+    background: white; padding: 10px 14px; border-radius: 8px;
+    font-family: 'Courier New', monospace; font-size: 14px; margin: 8px 0;
+    border-left: 3px solid var(--primary); overflow-x: auto;
+  }
+
+  .progress-container {
+    background: var(--card); padding: 16px 20px;
+    border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 20px;
+  }
+  .progress-container .top-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; font-weight: 600; margin-bottom: 8px;
+  }
+  .progress-bar { height: 10px; background: #e0e0e0; border-radius: 5px; overflow: hidden; }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%; transition: width 0.5s ease; border-radius: 5px;
+  }
+
+  .action-bar { display: flex; justify-content: center; gap: 12px; margin: 20px 0; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 26px; border: none; border-radius: 12px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: all .25s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff; box-shadow: 0 4px 15px rgba(57,73,171,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(57,73,171,0.5); }
+  .btn-warning {
+    background: linear-gradient(135deg, var(--warning), #ffb74d);
+    color: #fff; box-shadow: 0 4px 15px rgba(251,140,0,0.4);
+  }
+  .btn-warning:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(251,140,0,0.5); }
+  .btn-light { background: #eceff1; color: var(--text); }
+  .btn-light:hover { background: #cfd8dc; }
+
+  footer {
+    text-align: center; padding: 30px 20px;
+    background: var(--primary-dark); color: rgba(255,255,255,0.88);
+    font-size: 13px; margin-top: 40px;
+  }
+  footer .heart { color: #ff5252; }
+
+  .info-popup {
+    position: fixed; background: white; border-radius: 12px;
+    padding: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    z-index: 1000; max-width: 280px; display: none;
+    border-left: 4px solid var(--primary);
+  }
+  .info-popup.show { display: block; animation: fadeIn .2s; }
+  .info-popup h4 { color: var(--primary-dark); margin-bottom: 8px; font-size: 14px; }
+  .info-popup p { font-size: 13px; color: var(--text-light); }
+
+  @media(max-width:600px) {
+    .q-number { width: 32px; height: 32px; font-size: 14px; }
+    .question-card, .essay-card, .card { padding: 18px; }
+    .option { padding: 12px 14px; font-size: 13.5px; }
+    .element-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="atom-hero">
+    <div class="nucleus-hero"></div>
+    <div class="orbit-h"><div class="electron-h"></div></div>
+    <div class="orbit-h"><div class="electron-h"></div></div>
+    <div class="orbit-h"><div class="electron-h"></div></div>
+  </div>
+  <div class="header-content">
+    <div class="school">Trường THCS Tân An Hội</div>
+    <h1>⚛️ BÀI NGUYÊN TỬ</h1>
+    <p class="subtitle">Chương trình Khoa học Tự nhiên 7 — Chủ đề: Chất và Sự biến đổi chất</p>
+    <div class="teacher-badge">
+      <span class="avatar">👨‍🏫</span>
+      <span>Sản phẩm của GV: Trần Phương Đông</span>
+    </div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="num">3</div><div class="lbl">Loại hạt</div></div>
+  <div class="stat-item"><div class="num">14</div><div class="lbl">Nguyên tố mẫu</div></div>
+  <div class="stat-item"><div class="num">20</div><div class="lbl">Câu trắc nghiệm</div></div>
+  <div class="stat-item"><div class="num">6</div><div class="lbl">Câu tự luận</div></div>
+  <div class="stat-item"><div class="num" id="overall-progress">0%</div><div class="lbl">Tiến độ</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab(event,'khaip')">📖 Khái niệm</button>
+  <button class="tab-btn" onclick="switchTab(event,'cautao')">⚛️ Cấu tạo</button>
+  <button class="tab-btn" onclick="switchTab(event,'nguyento')">🔬 Nguyên tố</button>
+  <button class="tab-btn" onclick="switchTab(event,'kyhieu')">🔤 Ký hiệu</button>
+  <button class="tab-btn" onclick="switchTab(event,'quiz')">📝 Kiểm tra</button>
+  <button class="tab-btn" onclick="switchTab(event,'tuluan')">✍️ Tự luận</button>
+</div>
+
+<!-- ============ TAB 1: KHÁI NIỆM ============ -->
+<div class="tab-content active" id="khaip">
+  <div class="section-title">
+    <h2>📖 Nguyên tử là gì?</h2>
+    <p>Nhấn vào các hạt trong mô hình để xem thông tin chi tiết</p>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-visual">
+      <div class="hint-popup">👆 Nhấn vào hạt!</div>
+      <div class="atom-display">
+        <div class="orbit-visual" style="animation-delay:0s;"><div class="electron-visual" onclick="showInfo(event,'electron')"></div></div>
+        <div class="orbit-visual" style="animation-delay:-3s;"><div class="electron-visual" onclick="showInfo(event,'electron')"></div></div>
+        <div class="orbit-visual" style="animation-delay:-6s;"><div class="electron-visual" onclick="showInfo(event,'electron')"></div></div>
+        <div class="nucleus-big" onclick="showInfo(event,'nucleus')">Hạt nhân</div>
+      </div>
+      <div class="legend">
+        <div><span class="dot p"></span> Proton (+)</div>
+        <div><span class="dot n"></span> Neutron (0)</div>
+        <div><span class="dot e"></span> Electron (−)</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>🌟 Định nghĩa</h3>
+        <p><b>Nguyên tử</b> là những hạt vô cùng nhỏ, trung hòa về điện, tạo nên mọi chất.</p>
+        <p>Mọi vật thể quanh ta (không khí, nước, cơ thể, sách vở...) đều được tạo nên từ các nguyên tử.</p>
+      </div>
+
+      <div class="card">
+        <h3>📏 Kích thước nguyên tử</h3>
+        <p>• Nguyên tử có kích thước cực kỳ nhỏ, khoảng <b>0,1 nanomet (nm)</b>.</p>
+        <p>• 1 nm = 10⁻⁹ m (một phần tỷ mét).</p>
+        <p>• Đường kính hạt nhân nhỏ hơn đường kính nguyên tử khoảng <b>10.000 lần</b>.</p>
+      </div>
+
+      <div class="card">
+        <h3>💡 Đặc điểm</h3>
+        <ul>
+          <li><b>Trung hòa về điện</b>: tổng điện tích dương = tổng điện tích âm.</li>
+          <li>Khối lượng gần như tập trung toàn bộ ở hạt nhân.</li>
+          <li>Các electron chuyển động rất nhanh quanh hạt nhân.</li>
+          <li>Nguyên tử liên kết với nhau tạo thành phân tử, hợp chất.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:25px;">
+    <h3>🔍 Sự khác biệt giữa các loại nguyên tử</h3>
+    <p>Nguyên tử của các nguyên tố khác nhau có <b>số proton khác nhau</b> trong hạt nhân. Ví dụ:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px;">
+      <div style="text-align:center;padding:15px;background:#e8eaf6;border-radius:12px;">
+        <div style="font-size:26px;font-weight:800;color:var(--primary-dark);">H</div>
+        <div style="font-size:12px;color:var(--text-light);">1 proton</div>
+      </div>
+      <div style="text-align:center;padding:15px;background:#e8eaf6;border-radius:12px;">
+        <div style="font-size:26px;font-weight:800;color:var(--primary-dark);">C</div>
+        <div style="font-size:12px;color:var(--text-light);">6 proton</div>
+      </div>
+      <div style="text-align:center;padding:15px;background:#e8eaf6;border-radius:12px;">
+        <div style="font-size:26px;font-weight:800;color:var(--primary-dark);">O</div>
+        <div style="font-size:12px;color:var(--text-light);">8 proton</div>
+      </div>
+      <div style="text-align:center;padding:15px;background:#e8eaf6;border-radius:12px;">
+        <div style="font-size:26px;font-weight:800;color:var(--primary-dark);">Na</div>
+        <div style="font-size:12px;color:var(--text-light);">11 proton</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 2: CẤU TẠO ============ -->
+<div class="tab-content" id="cautao">
+  <div class="section-title">
+    <h2>⚛️ Cấu tạo Nguyên tử</h2>
+    <p>Chọn một nguyên tố để xem cấu tạo chi tiết</p>
+  </div>
+
+  <div class="atom-builder">
+    <div class="builder-canvas">
+      <svg id="atom-svg" width="380" height="380" viewBox="0 0 380 380"></svg>
+    </div>
+
+    <div class="element-selector">
+      <h3>🔬 Chọn nguyên tố</h3>
+      <div class="element-grid">
+        <button class="elem-btn active" onclick="selectElement('H',this)">H</button>
+        <button class="elem-btn" onclick="selectElement('He',this)">He</button>
+        <button class="elem-btn" onclick="selectElement('Li',this)">Li</button>
+        <button class="elem-btn" onclick="selectElement('Be',this)">Be</button>
+        <button class="elem-btn" onclick="selectElement('B',this)">B</button>
+        <button class="elem-btn" onclick="selectElement('C',this)">C</button>
+        <button class="elem-btn" onclick="selectElement('N',this)">N</button>
+        <button class="elem-btn" onclick="selectElement('O',this)">O</button>
+        <button class="elem-btn" onclick="selectElement('F',this)">F</button>
+        <button class="elem-btn" onclick="selectElement('Ne',this)">Ne</button>
+        <button class="elem-btn" onclick="selectElement('Na',this)">Na</button>
+        <button class="elem-btn" onclick="selectElement('Mg',this)">Mg</button>
+        <button class="elem-btn" onclick="selectElement('Al',this)">Al</button>
+        <button class="elem-btn" onclick="selectElement('Cl',this)">Cl</button>
+      </div>
+
+      <div class="atom-info">
+        <h4 id="atom-name">Hydro (H)</h4>
+        <div class="info-row"><span>Số proton (p)</span><b id="info-z">1</b></div>
+        <div class="info-row"><span>Số neutron (n)</span><b id="info-n">0</b></div>
+        <div class="info-row"><span>Số electron (e)</span><b id="info-e">1</b></div>
+        <div class="info-row"><span>Khối lượng (≈ p+n)</span><b id="info-a">1 amu</b></div>
+        <div class="info-row"><span>Phân bố e theo lớp</span><b id="info-shells">1</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:25px;">
+    <h3>📊 Bảng tổng hợp 3 loại hạt</h3>
+    <table class="particle-table">
+      <tr>
+        <th>Proton (p)</th>
+        <th>Neutron (n)</th>
+        <th>Electron (e)</th>
+      </tr>
+      <tr>
+        <td>Mang điện tích <b>dương (+)</b></td>
+        <td><b>Không</b> mang điện tích</td>
+        <td>Mang điện tích <b>âm (−)</b></td>
+      </tr>
+      <tr>
+        <td>Nằm trong hạt nhân</td>
+        <td>Nằm trong hạt nhân</td>
+        <td>Chuyển động quanh hạt nhân</td>
+      </tr>
+      <tr>
+        <td>Khối lượng ≈ 1 amu</td>
+        <td>Khối lượng ≈ 1 amu</td>
+        <td>Khối lượng rất nhỏ, không đáng kể</td>
+      </tr>
+      <tr>
+        <td>Số p xác định <b>tên nguyên tố</b></td>
+        <td>Cùng p tạo ra các đồng vị</td>
+        <td>Số e = số p (nguyên tử trung hòa)</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>⚖️ Vì sao nguyên tử trung hòa về điện?</h3>
+    <p>Mỗi proton mang điện tích <b>+1</b>, mỗi electron mang điện tích <b>−1</b>.</p>
+    <p>Trong mọi nguyên tử: <b>số proton = số electron</b></p>
+    <p>→ Tổng điện tích dương = tổng điện tích âm → nguyên tử <b>trung hòa về điện</b>.</p>
+    <div style="background:#e8f5e9;padding:12px 16px;border-radius:10px;margin-top:12px;font-weight:600;color:var(--success);">
+      💡 Ví dụ: Nguyên tử Oxy có 8p và 8e → (+8) + (−8) = 0 → trung hòa
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 3: NGUYÊN TỐ ============ -->
+<div class="tab-content" id="nguyento">
+  <div class="section-title">
+    <h2>🔬 Nguyên tố hóa học</h2>
+    <p>Một số nguyên tố hóa học thường gặp</p>
+  </div>
+
+  <div class="card">
+    <h3>🌟 Định nghĩa</h3>
+    <p><b>Nguyên tố hóa học</b> là tập hợp những nguyên tử cùng loại, có cùng số proton trong hạt nhân.</p>
+    <p>• Số proton (p) được gọi là <b>số hiệu nguyên tử (Z)</b>.</p>
+    <p>• Hiện nay có khoảng <b>118 nguyên tố hóa học</b> đã được biết (94 nguyên tố có trong tự nhiên, còn lại là nhân tạo).</p>
+    <p>• Mỗi nguyên tố được biểu diễn bằng một <b>ký hiệu hóa học</b>.</p>
+  </div>
+
+  <div class="section-title" style="margin-top:30px;">
+    <h2>📋 Thẻ nguyên tố</h2>
+    <p>Nhấn vào thẻ để xem chi tiết</p>
+  </div>
+
+  <div class="elements-grid" id="elements-grid"></div>
+
+  <div class="card" style="margin-top:25px;">
+    <h3>🎨 Phân loại nguyên tố (theo màu thẻ)</h3>
+    <div style="display:flex;gap:15px;flex-wrap:wrap;margin-top:10px;">
+      <div style="display:flex;align-items:center;gap:8px;"><span style="width:20px;height:20px;background:#ffb74d;border-radius:4px;"></span><b>Kim loại</b> — dẫn điện, dẻo</div>
+      <div style="display:flex;align-items:center;gap:8px;"><span style="width:20px;height:20px;background:#66bb6a;border-radius:4px;"></span><b>Phi kim</b> — cách điện</div>
+      <div style="display:flex;align-items:center;gap:8px;"><span style="width:20px;height:20px;background:#ba68c8;border-radius:4px;"></span><b>Khí hiếm</b> — khó phản ứng</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB 4: KÝ HIỆU ============ -->
+<div class="tab-content" id="kyhieu">
+  <div class="section-title">
+    <h2>🔤 Ký hiệu hóa học</h2>
+    <p>Cách viết và các ký hiệu thường gặp</p>
+  </div>
+
+  <div class="card">
+    <h3>📝 Quy tắc viết ký hiệu hóa học</h3>
+    <div class="rule-card">
+      <h4>Quy tắc 1: Chữ cái đầu viết IN HOA</h4>
+      <p>Ký hiệu hóa học được viết bằng chữ cái đầu (in hoa) của tên nguyên tố.</p>
+      <div class="example">H (Hydro), C (Carbon), O (Oxy), N (Nitơ)</div>
+    </div>
+    <div class="rule-card">
+      <h4>Quy tắc 2: Chữ cái thứ hai (nếu có) viết thường</h4>
+      <p>Một số nguyên tố có ký hiệu gồm 2 chữ cái, chữ thứ hai viết in thường.</p>
+      <div class="example">Na (Natri), Ca (Canxi), Fe (Sắt), Cu (Đồng)</div>
+    </div>
+    <div class="rule-card">
+      <h4>Quy tắc 3: Mỗi nguyên tố chỉ có một ký hiệu</h4>
+      <p>Ký hiệu hóa học được quốc tế công nhận và thống nhất trên toàn thế giới.</p>
+      <div class="example">Au (Vàng), Ag (Bạc), Hg (Thủy ngân)</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>📋 Bảng ký hiệu một số nguyên tố thường gặp</h3>
+    <div class="symbol-grid">
+      <div class="symbol-item"><div class="s-symbol">H</div><div class="s-name">Hydro</div><div class="s-z">Z = 1</div></div>
+      <div class="symbol-item"><div class="s-symbol">He</div><div class="s-name">Heli</div><div class="s-z">Z = 2</div></div>
+      <div class="symbol-item"><div class="s-symbol">C</div><div class="s-name">Carbon</div><div class="s-z">Z = 6</div></div>
+      <div class="symbol-item"><div class="s-symbol">N</div><div class="s-name">Nitơ</div><div class="s-z">Z = 7</div></div>
+      <div class="symbol-item"><div class="s-symbol">O</div><div class="s-name">Oxy</div><div class="s-z">Z = 8</div></div>
+      <div class="symbol-item"><div class="s-symbol">Na</div><div class="s-name">Natri</div><div class="s-z">Z = 11</div></div>
+      <div class="symbol-item"><div class="s-symbol">Mg</div><div class="s-name">Magie</div><div class="s-z">Z = 12</div></div>
+      <div class="symbol-item"><div class="s-symbol">Al</div><div class="s-name">Nhôm</div><div class="s-z">Z = 13</div></div>
+      <div class="symbol-item"><div class="s-symbol">Si</div><div class="s-name">Silic</div><div class="s-z">Z = 14</div></div>
+      <div class="symbol-item"><div class="s-symbol">P</div><div class="s-name">Photpho</div><div class="s-z">Z = 15</div></div>
+      <div class="symbol-item"><div class="s-symbol">S</div><div class="s-name">Lưu huỳnh</div><div class="s-z">Z = 16</div></div>
+      <div class="symbol-item"><div class="s-symbol">Cl</div><div class="s-name">Clo</div><div class="s-z">Z = 17</div></div>
+      <div class="symbol-item"><div class="s-symbol">K</div><div class="s-name">Kali</div><div class="s-z">Z = 19</div></div>
+      <div class="symbol-item"><div class="s-symbol">Ca</div><div class="s-name">Canxi</div><div class="s-z">Z = 20</div></div>
+      <div class="symbol-item"><div class="s-symbol">Fe</div><div class="s-name">Sắt</div><div class="s-z">Z = 26</div></div>
+      <div class="symbol-item"><div class="s-symbol">Cu</div><div class="s-name">Đồng</div><div class="s-z">Z = 29</div></div>
+      <div class="symbol-item"><div class="s-symbol">Zn</div><div class="s-name">Kẽm</div><div class="s-z">Z = 30</div></div>
+      <div class="symbol-item"><div class="s-symbol">Ag</div><div class="s-name">Bạc</div><div class="s-z">Z = 47</div></div>
+      <div class="symbol-item"><div class="s-symbol">Ba</div><div class="s-name">Bari</div><div class="s-z">Z = 56</div></div>
+      <div class="symbol-item"><div class="s-symbol">Au</div><div class="s-name">Vàng</div><div class="s-z">Z = 79</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <h3>💡 Mẹo ghi nhớ</h3>
+    <ul>
+      <li>Ký hiệu hóa học thường là <b>1 hoặc 2 chữ cái</b>.</li>
+      <li>Một số ký hiệu có nguồn gốc Latinh: <b>Fe</b> (Ferrum = Sắt), <b>Cu</b> (Cuprum = Đồng), <b>Au</b> (Aurum = Vàng).</li>
+      <li>Không viết nhầm: <b>CO</b> (carbon monoxide) khác <b>Co</b> (Coban).</li>
+      <li>Phân biệt rõ: <b>Na</b> (Natri) khác <b>NA</b> (không tồn tại).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ TAB 5: QUIZ ============ -->
+<div class="tab-content" id="quiz">
+  <div class="section-title">
+    <h2>📝 Kiểm tra kiến thức</h2>
+    <p>Nhấn vào đáp án để kiểm tra ngay</p>
+  </div>
+
+  <div class="progress-container">
+    <div class="top-row">
+      <span>Tiến độ làm bài</span>
+      <span id="progress-text">0 / 20 câu</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="quiz-progress"></div></div>
+  </div>
+
+  <div class="score-panel">
+    <div class="score-label">Điểm của bạn</div>
+    <div class="score-num" id="score-num">0<span style="font-size:22px;">/20</span></div>
+    <div class="score-detail">
+      <span>✅ Đúng: <b id="correct-count">0</b></span>
+      <span>❌ Sai: <b id="wrong-count">0</b></span>
+      <span>📊 Tỉ lệ: <b id="ratio-count">0%</b></span>
+    </div>
+  </div>
+
+  <div class="action-bar">
+    <button class="btn btn-warning" onclick="showAllAnswers()">👁️ Hiện tất cả đáp án</button>
+    <button class="btn btn-light" onclick="resetQuiz()">🔄 Làm lại từ đầu</button>
+  </div>
+
+  <div class="quiz-container" id="quiz-container"></div>
+</div>
+
+<!-- ============ TAB 6: TỰ LUẬN ============ -->
+<div class="tab-content" id="tuluan">
+  <div class="section-title">
+    <h2>✍️ Câu hỏi tự luận</h2>
+    <p>Nhấn "Xem lời giải" để đối chiếu với bài làm của bạn</p>
+  </div>
+
+  <div class="action-bar">
+    <button class="btn btn-warning" onclick="showAllEssays()">👁️ Hiện tất cả lời giải</button>
+    <button class="btn btn-light" onclick="hideAllEssays()">🙈 Ẩn tất cả lời giải</button>
+  </div>
+
+  <div id="essay-container"></div>
+</div>
+
+<footer>
+  <p>⚛️ Bài Nguyên Tử — Khoa học Tự nhiên 7</p>
+  <p style="margin-top:6px;">Sản phẩm của GV: <b>Trần Phương Đông</b> — Trường THCS Tân An Hội</p>
+  <p style="margin-top:6px;font-size:11px;opacity:0.7;">Made with <span class="heart">♥</span> for Education</p>
+</footer>
+
+<div class="info-popup" id="info-popup">
+  <h4 id="popup-title"></h4>
+  <p id="popup-text"></p>
+</div>
+
+<script>
+// ============ DỮ LIỆU NGUYÊN TỐ ============
+const elementsData = {
+  H: { name: "Hydro", z: 1, n: 0, e: 1, shells: [1], symbol: "H", class: "nonmetal" },
+  He: { name: "Heli", z: 2, n: 2, e: 2, shells: [2], symbol: "He", class: "noble" },
+  Li: { name: "Liti", z: 3, n: 4, e: 3, shells: [2,1], symbol: "Li", class: "metal" },
+  Be: { name: "Beri", z: 4, n: 5, e: 4, shells: [2,2], symbol: "Be", class: "metal" },
+  B: { name: "Bo", z: 5, n: 6, e: 5, shells: [2,3], symbol: "B", class: "nonmetal" },
+  C: { name: "Carbon", z: 6, n: 6, e: 6, shells: [2,4], symbol: "C", class: "nonmetal" },
+  N: { name: "Nitơ", z: 7, n: 7, e: 7, shells: [2,5], symbol: "N", class: "nonmetal" },
+  O: { name: "Oxy", z: 8, n: 8, e: 8, shells: [2,6], symbol: "O", class: "nonmetal" },
+  F: { name: "Flo", z: 9, n: 10, e: 9, shells: [2,7], symbol: "F", class: "nonmetal" },
+  Ne: { name: "Neon", z: 10, n: 10, e: 10, shells: [2,8], symbol: "Ne", class: "noble" },
+  Na: { name: "Natri", z: 11, n: 12, e: 11, shells: [2,8,1], symbol: "Na", class: "metal" },
+  Mg: { name: "Magie", z: 12, n: 12, e: 12, shells: [2,8,2], symbol: "Mg", class: "metal" },
+  Al: { name: "Nhôm", z: 13, n: 14, e: 13, shells: [2,8,3], symbol: "Al", class: "metal" },
+  Cl: { name: "Clo", z: 17, n: 18, e: 17, shells: [2,8,7], symbol: "Cl", class: "nonmetal" }
+};
+
+// ============ RENDER ATOM ============
+function renderAtom(elementKey) {
+  const el = elementsData[elementKey];
+  const svg = document.getElementById('atom-svg');
+  const size = 380;
+  const cx = size / 2, cy = size / 2;
+  svg.innerHTML = `
+    <defs>
+      <radialGradient id="protonGrad">
+        <stop offset="0%" stop-color="#ff8a80"/><stop offset="100%" stop-color="#c62828"/>
+      </radialGradient>
+      <radialGradient id="neutronGrad">
+        <stop offset="0%" stop-color="#b0bec5"/><stop offset="100%" stop-color="#455a64"/>
+      </radialGradient>
+      <radialGradient id="electronGrad">
+        <stop offset="0%" stop-color="#b3e5fc"/><stop offset="100%" stop-color="#1565c0"/>
+      </radialGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+  `;
+
+  const shells = el.shells;
+  const numShells = shells.length;
+  const minR = 55, maxR = 160;
+  const radii = numShells === 1 ? [110] :
+    shells.map((_, i) => minR + (maxR - minR) * i / (numShells - 1));
+
+  shells.forEach((count, i) => {
+    const r = radii[i];
+    const orbit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    orbit.setAttribute('cx', cx); orbit.setAttribute('cy', cy);
+    orbit.setAttribute('r', r); orbit.setAttribute('fill', 'none');
+    orbit.setAttribute('stroke', 'rgba(0,188,212,0.4)');
+    orbit.setAttribute('stroke-dasharray', '4,4');
+    orbit.setAttribute('stroke-width', '1.5');
+    svg.appendChild(orbit);
+
+    for (let j = 0; j < count; j++) {
+      const angle = (2 * Math.PI / count) * j - Math.PI / 2;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      const electron = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      electron.setAttribute('cx', x); electron.setAttribute('cy', y);
+      electron.setAttribute('r', 7);
+      electron.setAttribute('fill', 'url(#electronGrad)');
+      electron.setAttribute('filter', 'url(#glow)');
+      svg.appendChild(electron);
+    }
+  });
+
+  const totalNucleons = el.z + el.n;
+  const nucleusRadius = Math.min(22 + Math.sqrt(totalNucleons) * 4, 46);
+  for (let i = 0; i < totalNucleons; i++) {
+    const angle = i * 2.4;
+    const dist = nucleusRadius * Math.sqrt(i / totalNucleons);
+    const x = cx + dist * Math.cos(angle);
+    const y = cy + dist * Math.sin(angle);
+    const type = i < el.z ? 'proton' : 'neutron';
+    const nucleon = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    nucleon.setAttribute('cx', x); nucleon.setAttribute('cy', y);
+    nucleon.setAttribute('r', 5);
+    nucleon.setAttribute('fill', type === 'proton' ? 'url(#protonGrad)' : 'url(#neutronGrad)');
+    svg.appendChild(nucleon);
+  }
+
+  document.getElementById('atom-name').textContent = el.name + ' (' + elementKey + ')';
+  document.getElementById('info-z').textContent = el.z;
+  document.getElementById('info-n').textContent = el.n;
+  document.getElementById('info-e').textContent = el.e;
+  document.getElementById('info-a').textContent = (el.z + el.n) + ' amu';
+  document.getElementById('info-shells').textContent = el.shells.join(', ');
+}
+
+function selectElement(key, btn) {
+  document.querySelectorAll('.elem-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAtom(key);
+}
+
+// ============ POPUP INFO ============
+function showInfo(evt, type) {
+  evt.stopPropagation();
+  const popup = document.getElementById('info-popup');
+  const title = document.getElementById('popup-title');
+  const text = document.getElementById('popup-text');
+  const data = {
+    electron: { t: '⚡ Electron (e)', x: 'Mang điện tích âm (−), chuyển động rất nhanh quanh hạt nhân, khối lượng không đáng kể. Số electron = số proton.' },
+    nucleus: { t: '🎯 Hạt nhân', x: 'Gồm proton (+) và neutron (0). Tập trung gần như toàn bộ khối lượng nguyên tử. Đường kính nhỏ hơn nguyên tử khoảng 10.000 lần.' }
+  };
+  title.textContent = data[type].t;
+  text.textContent = data[type].x;
+  const x = evt.clientX + 15, y = evt.clientY + 15;
+  popup.style.left = Math.min(x, window.innerWidth - 300) + 'px';
+  popup.style.top = Math.min(y, window.innerHeight - 150) + 'px';
+  popup.classList.add('show');
+  setTimeout(() => popup.classList.remove('show'), 5000);
+}
+document.addEventListener('click', () => document.getElementById('info-popup').classList.remove('show'));
+
+// ============ ELEMENT CARDS ============
+const cardElements = ['H','He','C','N','O','Na','Mg','Al','Si','P','S','Cl','K','Ca','Fe','Cu','Zn','Ag','Au'];
+const cardInfo = {
+  H: {n:"Hydro", z:1, c:"nonmetal"}, He: {n:"Heli", z:2, c:"noble"},
+  C: {n:"Carbon", z:6, c:"nonmetal"}, N: {n:"Nitơ", z:7, c:"nonmetal"},
+  O: {n:"Oxy", z:8, c:"nonmetal"}, Na: {n:"Natri", z:11, c:"metal"},
+  Mg: {n:"Magie", z:12, c:"metal"}, Al: {n:"Nhôm", z:13, c:"metal"},
+  Si: {n:"Silic", z:14, c:"nonmetal"}, P: {n:"Photpho", z:15, c:"nonmetal"},
+  S: {n:"Lưu huỳnh", z:16, c:"nonmetal"}, Cl: {n:"Clo", z:17, c:"nonmetal"},
+  K: {n:"Kali", z:19, c:"metal"}, Ca: {n:"Canxi", z:20, c:"metal"},
+  Fe: {n:"Sắt", z:26, c:"metal"}, Cu: {n:"Đồng", z:29, c:"metal"},
+  Zn: {n:"Kẽm", z:30, c:"metal"}, Ag: {n:"Bạc", z:47, c:"metal"},
+  Au: {n:"Vàng", z:79, c:"metal"}
+};
+function renderCards() {
+  const grid = document.getElementById('elements-grid');
+  grid.innerHTML = '';
+  cardElements.forEach(sym => {
+    const info = cardInfo[sym];
+    const card = document.createElement('div');
+    card.className = 'element-card ' + info.c;
+    card.innerHTML = `
+      <div class="symbol">${sym}</div>
+      <div class="name">${info.n}</div>
+      <div class="z">Z = ${info.z}</div>
+    `;
+    card.onclick = () => alert(`${info.n} (${sym})\nSố hiệu nguyên tử Z = ${info.z}\nLoại: ${info.c === 'metal' ? 'Kim loại' : info.c === 'nonmetal' ? 'Phi kim' : 'Khí hiếm'}`);
+    grid.appendChild(card);
+  });
+}
+
+// ============ QUIZ DATA ============
+const quizData = [
+  { lv:"Nhận biết", lvClass:"lv-nb", q:"Nguyên tử là gì?",
+    options:["Là hạt vô cùng nhỏ, trung hòa về điện, tạo nên mọi chất.","Là hạt mang điện tích dương.","Là phân tử nhỏ nhất.","Là hỗn hợp các chất."],
+    answer:0, explain:"Nguyên tử là hạt vô cùng nhỏ, trung hòa về điện, tạo nên mọi chất." },
+  { lv:"Nhận biết", lvClass:"lv-nb", q:"Nguyên tử được cấu tạo gồm mấy phần chính?",
+    options:["1 phần","2 phần (vỏ và hạt nhân)","3 phần","4 phần"],
+    answer:1, explain:"Nguyên tử gồm 2 phần: vỏ (các electron) và hạt nhân (proton + neutron)." },
+  { lv:"Nhận biết", lvClass:"lv-nb", q:"Hạt mang điện tích dương trong nguyên tử là:",
+    options:["Electron","Neutron","Proton","Hạt nhân"],
+    answer:2, explain:"Proton (p) mang điện tích dương (+)." },
+  { lv:"Nhận biết", lvClass:"lv-nb", q:"Hạt không mang điện trong nguyên tử là:",
+    options:["Proton","Neutron","Electron","Ion"],
+    answer:1, explain:"Neutron (n) không mang điện tích." },
+  { lv:"Nhận biết", lvClass:"lv-nb", q:"Hạt mang điện tích âm là:",
+    options:["Proton","Neutron","Electron","Hạt nhân"],
+    answer:2, explain:"Electron (e) mang điện tích âm (−)." },
+  { lv:"Thông hiểu", lvClass:"lv-th", q:"Trong nguyên tử trung hòa về điện, số proton bằng:",
+    options:["Số neutron","Số electron","Số khối","Số lớp"],
+    answer:1, explain:"Nguyên tử trung hòa: số proton (p) = số electron (e)." },
+  { lv:"Nhận biết", lvClass:"lv-nb", q:"Khối lượng nguyên tử tập trung chủ yếu ở:",
+    options:["Vỏ nguyên tử","Hạt nhân","Electron","Khoảng không gian giữa các hạt"],
+    answer:1, explain:"Khối lượng nguyên tử tập trung chủ yếu ở hạt nhân (proton + neutron)." },
+  { lv:"Nhận biết", lvClass:"lv-nb", q:"Đơn vị khối lượng nguyên tử là:",
+    options:["gam (g)","kilogam (kg)","amu (đvC)","mol"],
+    answer:2, explain:"Đơn vị khối lượng nguyên tử là amu (atomic mass unit) hay đvC." },
+  { lv:"Thông hiểu", lvClass:"lv-th", q:"Nguyên tố hóa học là:",
+    options:["Tập hợp các nguyên tử có cùng số neutron","Tập hợp các nguyên tử cùng loại, có cùng số proton trong hạt nhân","Tập hợp các phân tử","Chất tinh khiết"],
+    answer:1, explain:"Nguyên tố hóa học: tập hợp các nguyên tử cùng loại, cùng số proton." },
+  { lv:"Thông hiểu", lvClass:"lv-th", q:"Ký hiệu hóa học của nguyên tố Hydro là:",
+    options:["H","He","Hy","Ho"],
+    answer:0, explain:"Hydro có ký hiệu hóa học là H." },
+  { lv:"Thông hiểu", lvClass:"lv-th", q:"Ký hiệu hóa học của nguyên tố Oxy là:",
+    options:["O","Ox","Oy","O₂"],
+    answer:0, explain:"Ký hiệu của Oxy là O (O₂ là phân tử oxy)." },
+  { lv:"Thông hiểu", lvClass:"lv-th", q:"Ký hiệu hóa học của Natri là:",
+    options:["N","Na","Nat","Ni"],
+    answer:1, explain:"Natri có ký hiệu hóa học là Na (từ tiếng Latinh Natrium)." },
+  { lv:"Thông hiểu", lvClass:"lv-th", q:"Ký hiệu hóa học của Sắt là:",
+    options:["S","Fe","Sa","Ir"],
+    answer:1, explain:"Sắt có ký hiệu hóa học là Fe (từ Ferrum)." },
+  { lv:"Vận dụng", lvClass:"lv-vd", q:"Nguyên tử X có 11 proton, 12 neutron. Số electron là:",
+    options:["10","11","12","23"],
+    answer:1, explain:"Nguyên tử trung hòa: số e = số p = 11." },
+  { lv:"Vận dụng", lvClass:"lv-vd", q:"Nguyên tử Oxy có 8 proton, 8 neutron. Khối lượng nguyên tử (≈) là:",
+    options:["8 amu","16 amu","24 amu","32 amu"],
+    answer:1, explain:"Khối lượng ≈ p + n = 8 + 8 = 16 (amu)." },
+  { lv:"Thông hiểu", lvClass:"lv-th", q:"Số hiệu nguyên tử (Z) bằng số:",
+    options:["Electron","Neutron","Proton","Khối lượng"],
+    answer:2, explain:"Số hiệu nguyên tử Z = số proton trong hạt nhân." },
+  { lv:"Vận dụng", lvClass:"lv-vd", q:"Đường kính hạt nhân nhỏ hơn đường kính nguyên tử khoảng bao nhiêu lần?",
+    options:["100 lần","1.000 lần","10.000 lần","1.000.000 lần"],
+    answer:2, explain:"Đường kính hạt nhân nhỏ hơn đường kính nguyên tử khoảng 10.000 lần." },
+  { lv:"Nhận biết", lvClass:"lv-nb", q:"Hiện nay có khoảng bao nhiêu nguyên tố hóa học đã được biết?",
+    options:["Khoảng 50","Khoảng 118","Khoảng 200","Khoảng 500"],
+    answer:1, explain:"Hiện nay có khoảng 118 nguyên tố hóa học đã được biết." },
+  { lv:"Vận dụng", lvClass:"lv-vd", q:"Nguyên tử Na có cấu hình electron 2, 8, 1. Số lớp electron là:",
+    options:["1","2","3","11"],
+    answer:2, explain:"Cấu hình 2, 8, 1 → có 3 lớp electron." },
+  { lv:"Vận dụng", lvClass:"lv-vd", q:"Nguyên tử Clo có 17 proton, 18 neutron, 17 electron. Phát biểu nào đúng?",
+    options:["Clo mất 1 electron","Clo nhận thêm 1 electron","Clo trung hòa về điện (p=e)","Clo mang điện tích âm"],
+    answer:2, explain:"Số p = số e = 17 → nguyên tử Clo trung hòa về điện." }
+];
+
+// ============ ESSAY DATA ============
+const essayData = [
+  { q:"Trình bày cấu tạo của nguyên tử. Nêu điện tích và vị trí của từng loại hạt.",
+    answer:`<p><b>Trả lời:</b></p>
+      <p><b>Cấu tạo:</b> Nguyên tử gồm 2 phần:</p>
+      <p>• <b>Hạt nhân</b> (ở giữa): gồm proton (p) mang điện tích dương (+) và neutron (n) không mang điện.</p>
+      <p>• <b>Vỏ nguyên tử</b> (bên ngoài): gồm các electron (e) mang điện tích âm (−), chuyển động rất nhanh quanh hạt nhân.</p>
+      <p><b>Đặc biệt:</b> Trong nguyên tử trung hòa về điện, số proton = số electron.</p>` },
+
+  { q:"Nguyên tố hóa học là gì? Cho ví dụ minh họa.",
+    answer:`<p><b>Trả lời:</b></p>
+      <p><b>Định nghĩa:</b> Nguyên tố hóa học là tập hợp những nguyên tử cùng loại, có cùng số proton trong hạt nhân.</p>
+      <p><b>Ví dụ:</b></p>
+      <p>• Nguyên tố Hydro: tất cả các nguyên tử H đều có 1 proton trong hạt nhân.</p>
+      <p>• Nguyên tố Oxy: tất cả các nguyên tử O đều có 8 proton trong hạt nhân.</p>
+      <p>• Nguyên tố Carbon: tất cả các nguyên tử C đều có 6 proton trong hạt nhân.</p>
+      <p>Số proton trong hạt nhân được gọi là <b>số hiệu nguyên tử (Z)</b>, đặc trưng cho mỗi nguyên tố.</p>` },
+
+  { q:"Nêu quy tắc viết ký hiệu hóa học. Cho ví dụ với các nguyên tố: Hydro, Natri, Sắt, Vàng.",
+    answer:`<p><b>Trả lời:</b></p>
+      <p><b>Quy tắc:</b> Ký hiệu hóa học gồm 1 hoặc 2 chữ cái, trong đó chữ cái đầu viết IN HOA, chữ cái thứ hai (nếu có) viết thường.</p>
+      <p><b>Ví dụ:</b></p>
+      <p>• Hydro → <b>H</b> (1 chữ cái)</p>
+      <p>• Natri → <b>Na</b> (2 chữ cái, N in hoa, a thường)</p>
+      <p>• Sắt → <b>Fe</b> (từ tiếng Latinh Ferrum)</p>
+      <p>• Vàng → <b>Au</b> (từ tiếng Latinh Aurum)</p>
+      <p>Mỗi nguyên tố hóa học chỉ có một ký hiệu duy nhất, được quốc tế công nhận.</p>` },
+
+  { q:"Nguyên tử X có 13 proton, 14 neutron và 13 electron. Hãy tính: a) Số hiệu nguyên tử; b) Khối lượng nguyên tử (theo amu).",
+    answer:`<p><b>Trả lời:</b></p>
+      <p><b>a) Số hiệu nguyên tử:</b> Z = số proton = <b>13</b> → X là nguyên tố Nhôm (Al).</p>
+      <p><b>b) Khối lượng nguyên tử:</b> Khối lượng ≈ số proton + số neutron (vì khối lượng electron không đáng kể)</p>
+      <div class="formula">m ≈ 13 + 14 = 27 (amu)</div>
+      <p><b>Đáp số:</b> Z = 13; khối lượng ≈ 27 amu.</p>` },
+
+  { q:"Giải thích tại sao nguyên tử lại trung hòa về điện.",
+    answer:`<p><b>Trả lời:</b></p>
+      <p>Trong nguyên tử có 2 loại hạt mang điện:</p>
+      <p>• Proton (p) mang điện tích dương (+1).</p>
+      <p>• Electron (e) mang điện tích âm (−1).</p>
+      <p>Mà trong mọi nguyên tử, <b>số proton luôn bằng số electron</b>.</p>
+      <p>→ Tổng điện tích dương = tổng điện tích âm.</p>
+      <div class="formula">(+p) + (−e) = 0 → trung hòa về điện</div>
+      <p><b>Ví dụ:</b> Nguyên tử Oxy có 8p và 8e → (+8) + (−8) = 0.</p>` },
+
+  { q:"So sánh kích thước của hạt nhân và nguyên tử. Điều này nói lên điều gì về cấu trúc nguyên tử?",
+    answer:`<p><b>Trả lời:</b></p>
+      <p><b>So sánh:</b> Đường kính hạt nhân nhỏ hơn đường kính nguyên tử khoảng <b>10.000 lần</b>.</p>
+      <p><b>Ý nghĩa:</b></p>
+      <p>• Nguyên tử có cấu trúc rỗng, phần lớn thể tích nguyên tử là khoảng không gian trống.</p>
+      <p>• Hạt nhân rất nhỏ nhưng tập trung gần như toàn bộ khối lượng nguyên tử.</p>
+      <p>• Electron chuyển động trong khoảng không gian rộng lớn xung quanh hạt nhân.</p>
+      <p><b>Ví dụ tưởng tượng:</b> Nếu nguyên tử to bằng sân vận động thì hạt nhân chỉ nhỏ như một viên bi đặt ở giữa sân.</p>` }
+];
+
+// ============ RENDER QUIZ ============
+let answered = new Set();
+let correctCount = 0, wrongCount = 0;
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizData.forEach((item, idx) => {
+    const letters = ['A','B','C','D'];
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'q-' + idx;
+    card.innerHTML = `
+      <div class="q-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="q-number">${idx + 1}</div>
+          <span class="q-level ${item.lvClass}">${item.lv}</span>
+        </div>
+      </div>
+      <div class="q-content">${item.q}</div>
+      <div class="options">
+        ${item.options.map((opt, i) => `
+          <div class="option" onclick="checkAnswer(${idx}, ${i})">
+            <span class="opt-letter">${letters[i]}.</span><span>${opt}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="explanation" id="explain-${idx}">
+        <strong>💡 Giải thích:</strong> ${item.explain}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkAnswer(qIdx, optIdx) {
+  if (answered.has(qIdx)) return;
+  answered.add(qIdx);
+  const card = document.getElementById('q-' + qIdx);
+  const options = card.querySelectorAll('.option');
+  const item = quizData[qIdx];
+  options.forEach(o => o.classList.add('disabled'));
+  options[item.answer].classList.add('correct');
+  if (optIdx === item.answer) {
+    correctCount++;
+    card.classList.add('answered-correct');
+  } else {
+    wrongCount++;
+    options[optIdx].classList.add('wrong');
+    card.classList.add('answered-wrong');
+  }
+  document.getElementById('explain-' + qIdx).classList.add('show');
+  updateStats();
+}
+
+function updateStats() {
+  const done = answered.size, total = quizData.length;
+  const pct = Math.round(done / total * 100);
+  document.getElementById('score-num').innerHTML = correctCount + `<span style="font-size:22px;">/${total}</span>`;
+  document.getElementById('correct-count').textContent = correctCount;
+  document.getElementById('wrong-count').textContent = wrongCount;
+  document.getElementById('ratio-count').textContent = done > 0 ? Math.round(correctCount / done * 100) + '%' : '0%';
+  document.getElementById('quiz-progress').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = done + ' / ' + total + ' câu';
+  document.getElementById('overall-progress').textContent = pct + '%';
+}
+
+function showAllAnswers() {
+  quizData.forEach((item, idx) => {
+    if (answered.has(idx)) return;
+    answered.add(idx);
+    const card = document.getElementById('q-' + idx);
+    const options = card.querySelectorAll('.option');
+    options.forEach(o => o.classList.add('disabled'));
+    options[item.answer].classList.add('correct');
+    card.classList.add('answered-correct');
+    document.getElementById('explain-' + idx).classList.add('show');
+  });
+  updateStats();
+}
+
+function resetQuiz() {
+  answered.clear(); correctCount = 0; wrongCount = 0;
+  renderQuiz(); updateStats();
+}
+
+// ============ RENDER ESSAY ============
+function renderEssay() {
+  const container = document.getElementById('essay-container');
+  container.innerHTML = '';
+  essayData.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'essay-card';
+    card.innerHTML = `
+      <div class="q-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="q-number">${idx + 1}</div>
+        </div>
+      </div>
+      <div class="q-content">${item.q}</div>
+      <button class="toggle-btn" onclick="toggleEssay(${idx})">
+        <span id="btn-text-${idx}">👁️ Xem lời giải</span>
+      </button>
+      <div class="answer-box" id="essay-${idx}">
+        <div class="label">✅ Lời giải chi tiết</div>
+        ${item.answer}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleEssay(idx) {
+  const box = document.getElementById('essay-' + idx);
+  const btnText = document.getElementById('btn-text-' + idx);
+  box.classList.toggle('show');
+  btnText.textContent = box.classList.contains('show') ? '🙈 Ẩn lời giải' : '👁️ Xem lời giải';
+}
+
+function showAllEssays() {
+  essayData.forEach((_, idx) => {
+    document.getElementById('essay-' + idx).classList.add('show');
+    document.getElementById('btn-text-' + idx).textContent = '🙈 Ẩn lời giải';
+  });
+}
+
+function hideAllEssays() {
+  essayData.forEach((_, idx) => {
+    document.getElementById('essay-' + idx).classList.remove('show');
+    document.getElementById('btn-text-' + idx).textContent = '👁️ Xem lời giải';
+  });
+}
+
+// ============ TAB ============
+function switchTab(evt, tabName) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabName).classList.add('active');
+  evt.currentTarget.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============ INIT ============
+renderAtom('H');
+renderCards();
+renderQuiz();
+renderEssay();
+updateStats();
+</script>
+
+</body>
+</html>
